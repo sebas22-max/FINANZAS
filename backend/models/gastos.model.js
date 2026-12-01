@@ -9,6 +9,14 @@ class GastosModel{
         return resultado
         
     }
+    static async obtenerCategorias(){
+        const [resultado] = await database.query("SELECT * FROM categorias")
+        return resultado
+    }
+    static async crearGastos(gasto){
+        const [resultado] = await database.query("INSERT INTO transacciones SET ?", [gasto])
+        return resultado
+    }
 }
 
 module.exports = GastosModel

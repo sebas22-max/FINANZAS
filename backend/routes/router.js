@@ -5,4 +5,5 @@ const categorias = require("../controller/categorias.controller")
 
 router.get("/gastos",controller.obtenerGastos)
 router.get("/categorias",categorias.obtenerCategorias)
+router.post("/gastos",controller.crearGastos)
 module.exports = router
