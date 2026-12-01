@@ -1,14 +1,14 @@
-create database finanzas;
+create database IF NOT EXISTS finanzas;
 Use finanzas;
 
 
-CREATE TABLE categorias (
+CREATE TABLE if NOT EXISTS categorias (
     id_categoria INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL
 );
 
 
-CREATE TABLE registros (
+CREATE TABLE if NOT EXISTS registros (
     id_registro INT AUTO_INCREMENT PRIMARY KEY,
     monto DECIMAL(10,2) NOT NULL,
     fecha DATE NOT NULL,
