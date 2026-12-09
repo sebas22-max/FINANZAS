@@ -9,8 +9,8 @@ class GastosController{
         )
     }
     static async crearGastos(req,res){
-        const { monto, fecha, ct_id } = req.body
-        const nuevoGasto = await modelo.crearGastos({ monto, fecha, ct_id })
+        const { monto, fecha, id_categorias } = req.body
+        const nuevoGasto = await modelo.crearGastos({ monto, fecha, id_categorias })
         return res.json(nuevoGasto)
     }
 }
