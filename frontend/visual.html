@@ -24,18 +24,18 @@
  
 <label for="">Fecha</label>
 <input type="date" name="" id="fecha">
-<button id="elBoton">PRESIONA!!</button>
+<button id="elBoton" onclick="guardarGasto()">Guardar</button>
 </div>
 <hr>
 <div class="hijo">
    
-    <div class="registro">
+    <div class="gasto">
  
     <span>$2.500</span>
-    <span>comida</span>
+    <span>comida</span> 
     <div>
-<button>ELIMINAR</button>
-<button>EDITAR</button>
+<button id="eliminarGasto" onclick="eliminarGasto()">ELIMINAR</button> 
+<button id="editarGasto" onclick="editarGasto()">EDITAR</button>   
  
 </div>
 </div>

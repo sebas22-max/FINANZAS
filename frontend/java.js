@@ -1,40 +1,45 @@
-const categorias = document.getElementById('categoria')
-const gastos = document.getElementById(`gastos`)
+let monto = document.getElementById("monto")
+let fecha = document.getElementById("fecha")
+const categorias = document.getElementById('Categoria')
 
 
+fetch('http://localhost:3000/api/categorias')
+.then(respuesta => respuesta.json())
+.then(datos => {
+
+for (i=0;i < datos.length; i++) {
+    categorias.innerHTML += `<option value="${datos[i].id_categorias}">${datos[i].nombre}</option>`
+}
+})
+const gastos = document.getElementById('registros')
 fetch('http://localhost:3000/api/gastos')
 .then(respuesta => respuesta.json())
 .then(datos => {
 
-for (i=0;i < datos.length; i++) {
-    categorias.innerHTML += `<option value="${datos[i].ct_id}">${datos[i].nombre}</option>`
-}
-})
-
-fetch('http://localhost:3000/api/registro')
-.then(respuesta => respuesta.json())
-.then(datos => {
-
-for (i=0;i < datos.length; i++) {
-  gastos.innerHTML += ` <div class="hijo">
-     
-  <div class="registro">
-   
+for (i=0; i < datos.length; i++) {
+  lista.innerHTML += `<div class="registro">
   <span>${datos[i].monto}</span>
     <span>${datos[i].fecha}</span>
-     <div>
-    <span>${datos[i].tipo}</span>
-    <span>${datos[i].salario}</span>
-    </div>
-     </div>
-   
-     <div class="eleccion">
+    <span>${datos[i].id_categorias}</span>
+    <div class="eleccion">
         <span class="">Eliminar</span>
-         <span class="">Editar</span>
+        <span class="">Editar</span>
     </div>
-    </div>
- 
-</div> `
- 
+</div>`
 }
 })
+
+function guardarGasto(){
+  const formulario = {
+  monto: monto.valueNumber,
+  categoria: categoria.value,
+   fecha: fecha.value,
+}
+fetch('http://localhost:3000/api/gastos',{
+  method: 'POST',
+  headers: {
+    'content-type': 'application/json'
+  },
+  body: JSON.stringify(formulario)
+})
+}
