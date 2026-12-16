@@ -1,6 +1,8 @@
 let monto = document.getElementById("monto")
 let fecha = document.getElementById("fecha")
+
 const categorias = document.getElementById('Categoria')
+const registros = document.getElementById('registros')
 
 
 fetch('http://localhost:3000/api/categorias')
@@ -8,38 +10,40 @@ fetch('http://localhost:3000/api/categorias')
 .then(datos => {
 
 for (i=0;i < datos.length; i++) {
-    categorias.innerHTML += `<option value="${datos[i].id_categorias}">${datos[i].nombre}</option>`
+    categorias.innerHTML += `<option value="${datos[i].id_categoria}">${datos[i].nombre}</option>`
 }
 })
-const gastos = document.getElementById('registros')
+
 fetch('http://localhost:3000/api/gastos')
 .then(respuesta => respuesta.json())
 .then(datos => {
 
 for (i=0; i < datos.length; i++) {
-  lista.innerHTML += `<div class="registro">
-  <span>${datos[i].monto}</span>
-    <span>${datos[i].fecha}</span>
-    <span>${datos[i].id_categorias}</span>
-    <div class="eleccion">
-        <span class="">Eliminar</span>
-        <span class="">Editar</span>
-    </div>
-</div>`
+  registros.innerHTML += `<div  class="registro">
+
+        <span>${datos[i].monto}</span>
+        <span>${datos[i].tipo}</span>
+        <div>
+            <button id="eliminarGasto" onclick="eliminarGasto()">ELIMINAR</button>
+            <button id="editarGasto" onclick="editarGasto()">EDITAR</button>
+
+        </div>
+    </div>`
 }
 })
 
 function guardarGasto(){
   const formulario = {
-  monto: monto.valueNumber,
-  categoria: categoria.value,
-   fecha: fecha.value,
+  monto: monto.value,
+  fecha: fecha.value,
+  id_categorias: categorias.value,
 }
-fetch('http://localhost:3000/api/gastos',{
+fetch('http://localhost:3000/api/gastos', {
   method: 'POST',
   headers: {
-    'content-type': 'application/json'
+    'Content-Type': 'application/json'
   },
   body: JSON.stringify(formulario)
 })
+
 }
